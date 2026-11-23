@@ -1,0 +1,112 @@
+/* ---------- Base ---------- */
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 15px;
+  color: #222;
+  background: #f4f6f8;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+h2 {
+  margin: 0 0 12px 0;
+  padding-bottom: 8px;
+  border-bottom: 2px solid #2c5f8a;
+  color: #1d3f5c;
+}
+h3 {
+  margin: 24px 0 8px 0;
+  color: #1d3f5c;
+}
+p { line-height: 1.5; }
+
+a { color: #2c5f8a; text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* ---------- Tables ---------- */
+table {
+  border-collapse: collapse;
+  margin: 10px 0;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+}
+th, td {
+  border: 1px solid #d5dbe1;
+  padding: 6px 12px;
+  text-align: left;
+}
+th {
+  background: #2c5f8a;
+  color: #fff;
+  font-weight: bold;
+}
+tr:nth-child(even) td { background: #f7f9fb; }
+tr:hover td { background: #e8f1f8; }
+
+/* ---------- Forms ---------- */
+input[type=text], input[type=email], input[type=tel], input[type=password],
+input[type=number], input[type=date], select {
+  padding: 5px 8px;
+  margin: 3px 6px 3px 0;
+  border: 1px solid #b8c2cc;
+  border-radius: 4px;
+  font-size: 14px;
+  font-family: inherit;
+  background: #fff;
+}
+input:focus, select:focus {
+  outline: none;
+  border-color: #2c5f8a;
+  box-shadow: 0 0 0 2px rgba(44, 95, 138, 0.2);
+}
+input:disabled { background: #eceff1; color: #888; }
+
+/* Main buttons */
+input[type=submit], button {
+  padding: 6px 14px;
+  margin: 3px 0;
+  border: none;
+  border-radius: 4px;
+  background: #2c5f8a;
+  color: #fff;
+  font-size: 14px;
+  font-family: inherit;
+  cursor: pointer;
+}
+input[type=submit]:hover, button:hover { background: #1d3f5c; }
+
+/* A submit button that looks like a link (more specific than the rule above, so it wins) */
+input[type=submit].lien-bouton, .lien-bouton {
+  background: none;
+  border: none;
+  color: #2c5f8a;
+  text-decoration: none;
+  cursor: pointer;
+  font-size: inherit;
+  font-family: inherit;
+  padding: 0;
+  margin: 0 0 0 6px;
+}
+input[type=submit].lien-bouton:hover, .lien-bouton:hover {
+  background: none;
+  text-decoration: underline;
+}
+
+/* ---------- Small helpers ---------- */
+small { color: #666; }
+
+/* Optional: status labels, used later with <span class="statut livree">...</span> */
+.statut {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: bold;
+  background: #e0e0e0;
+  color: #333;
+}
+.statut.brouillon, .statut.non_reglee { background: #fff3cd; color: #7a5c00; }
+.statut.validee, .statut.partiellement_livree, .statut.partiellement_reglee { background: #d6e9f8; color: #1d3f5c; }
+.statut.livree, .statut.reglee, .statut.emis { background: #d4edda; color: #1e5b2d; }
+.statut.annulee { background: #f8d7da; color: #7b1e27; }
