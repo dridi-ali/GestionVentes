@@ -10,7 +10,7 @@ public class DBConnexion {
     private static final String PORT = "1433";
     private static final String DB   = "GestionVentes";
     private static final String USER = "sa";
-    private static final String PASS = "Alidridi1948";
+    private static final String PASS = "CHANGE_ME";
 
     private static final String URL = "jdbc:sqlserver://" + HOST + ":" + PORT
             + ";databaseName=" + DB + ";encrypt=true;trustServerCertificate=true";
