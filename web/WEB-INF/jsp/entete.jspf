@@ -1,0 +1,40 @@
+<%@ page import="beans.Utilisateur" %>
+<%
+    // Top bar shared by every page (display only: same role checks as accueil.jsp)
+    Utilisateur navU = (Utilisateur) session.getAttribute("utilisateur");
+    String navPage = request.getServletPath();
+%>
+<header class="barre">
+    <a class="marque" href="${pageContext.request.contextPath}/accueil">GestionVentes <span class="marque-plaque">GV</span></a>
+    <% if (navU != null) { %>
+    <nav aria-label="Navigation principale" style="display:contents">
+        <ul class="nav">
+            <li><a href="${pageContext.request.contextPath}/accueil" class="<%= navPage.contains("/accueil") ? "actif" : ""%>">Accueil</a></li>
+            <% if (navU.aAcces("COMMERCIAL")) { %>
+            <li><a href="${pageContext.request.contextPath}/clients" class="<%= navPage.contains("/client") ? "actif" : ""%>">Clients</a></li>
+            <% } %>
+            <% if (navU.aAcces("COMMERCIAL", "MAGASINIER")) { %>
+            <li><a href="${pageContext.request.contextPath}/produits" class="<%= navPage.contains("/produit") ? "actif" : ""%>">Produits</a></li>
+            <li><a href="${pageContext.request.contextPath}/commandes" class="<%= navPage.contains("/commande") ? "actif" : ""%>">Commandes</a></li>
+            <% } %>
+            <% if (navU.aAcces("COMMERCIAL", "MAGASINIER", "COMPTABLE")) { %>
+            <li><a href="${pageContext.request.contextPath}/bons" class="<%= navPage.contains("/bon") ? "actif" : ""%>">Livraisons</a></li>
+            <% } %>
+            <% if (navU.aAcces("COMMERCIAL", "COMPTABLE")) { %>
+            <li><a href="${pageContext.request.contextPath}/factures" class="<%= navPage.contains("/facture") ? "actif" : ""%>">Factures</a></li>
+            <li><a href="${pageContext.request.contextPath}/reglements" class="<%= navPage.contains("/reglement") ? "actif" : ""%>">R&egrave;glements</a></li>
+            <% } %>
+            <% if ("ADMIN".equals(navU.getRole())) { %>
+            <li><a href="${pageContext.request.contextPath}/utilisateurs" class="<%= navPage.contains("/utilisateur") ? "actif" : ""%>">Utilisateurs</a></li>
+            <% } %>
+        </ul>
+    </nav>
+    <div class="compte">
+        <div>
+            <span class="compte-nom"><%= util.Securite.echapper(navU.getPrenom())%> <%= util.Securite.echapper(navU.getNom())%></span>
+            <span class="compte-role"><%= navU.getRole()%></span>
+        </div>
+        <a href="${pageContext.request.contextPath}/logout">Se d&eacute;connecter</a>
+    </div>
+    <% } %>
+</header>

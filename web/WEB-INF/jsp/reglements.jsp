@@ -6,29 +6,45 @@
     for (Reglement r : reglements)
         total = total.add(r.getMontant());
 %>
-<html>
+<!DOCTYPE html>
+<html lang="fr">
     <head>
+        <meta name="viewport" content="width=device-width, initial-scale=1">
         <title>Règlements</title>
         <link rel="stylesheet" href="${pageContext.request.contextPath}/css/style.css">
     </head>
     <body>
-        <h2>Règlements</h2>
-        <a href="accueil">Accueil</a> | <a href="factures">Factures</a>
-        <p>Pour enregistrer un règlement, ouvrez la facture concernée.</p>
+        <%@ include file="entete.jspf" %>
+        <main class="page">
+            <div class="entete-page">
+                <div>
+                    <h1>Règlements</h1>
+                    <p class="sous-titre">Pour enregistrer un règlement, ouvrez la facture concernée.</p>
+                </div>
+                <div class="actions"><a class="btn secondaire" href="factures">Voir les factures</a></div>
+            </div>
 
-        <table>
-            <tr><th>Date</th><th>Facture</th><th>Client</th><th>Mode</th><th>Référence</th><th>Montant</th></tr>
-                    <% for (Reglement r : reglements) {%>
-            <tr>
-                <td><%= r.getDateReglement()%></td>
-                <td><a href="factures?action=detail&id=<%= r.getIdFacture()%>"><%= Securite.echapper(r.getNumeroFacture())%></a></td>
-                <td><%= Securite.echapper(r.getNomClient())%></td>
-                <td><%= Securite.echapper(r.getModeLibelle())%></td>
-                <td><%= Securite.echapper(r.getReference())%></td>
-                <td><%= r.getMontant().toPlainString()%></td>
-            </tr>
-            <% }%>
-        </table>
-        <p><b>Total des règlements :</b> <%= total.toPlainString()%></p>
+            <div class="tableau">
+                <table>
+                    <tr><th>Date</th><th>Facture</th><th>Client</th><th>Mode</th><th>Référence</th><th class="num">Montant</th></tr>
+                            <% for (Reglement r : reglements) {%>
+                    <tr>
+                        <td><%= r.getDateReglement()%></td>
+                        <td><a class="code" href="factures?action=detail&id=<%= r.getIdFacture()%>"><%= Securite.echapper(r.getNumeroFacture())%></a></td>
+                        <td class="fort"><%= Securite.echapper(r.getNomClient())%></td>
+                        <td><%= Securite.echapper(r.getModeLibelle())%></td>
+                        <td><%= Securite.echapper(r.getReference())%></td>
+                        <td class="num"><%= r.getMontant().toPlainString()%></td>
+                    </tr>
+                    <% }%>
+                    <% if (reglements.isEmpty()) { %>
+                    <tr><td colspan="6" class="vide">Aucun règlement enregistré.</td></tr>
+                    <% }%>
+                </table>
+            </div>
+            <dl class="totaux">
+                <dt class="total">Total des règlements</dt><dd class="total"><%= total.toPlainString()%></dd>
+            </dl>
+        </main>
     </body>
 </html>

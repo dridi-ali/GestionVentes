@@ -4,37 +4,50 @@
     boolean nouveau = commande.getIdCommande() == 0;
     List<Client> clients = (List<Client>) request.getAttribute("clients");
 %>
-<html>
+<!DOCTYPE html>
+<html lang="fr">
     <head>
+        <meta name="viewport" content="width=device-width, initial-scale=1">
         <title>Commande</title>
         <link rel="stylesheet" href="${pageContext.request.contextPath}/css/style.css">
     </head>
     <body>
-        <h2><%= nouveau ? "Nouvelle commande" : "Modifier l'en-tête de la commande"%></h2>
+        <%@ include file="entete.jspf" %>
+        <main class="page">
+            <div class="entete-page">
+                <div>
+                    <a class="retour" href="commandes">Commandes</a>
+                    <h1><%= nouveau ? "Nouvelle commande" : "Modifier l'en-tête de la commande"%></h1>
+                </div>
+            </div>
 
-        <% if (request.getAttribute("erreur") != null) {%>
-        <p style="color:red"><%= Securite.echapper((String) request.getAttribute("erreur"))%></p>
-        <% }%>
+            <% if (request.getAttribute("erreur") != null) {%>
+            <div class="alerte" role="alert"><%= Securite.echapper((String) request.getAttribute("erreur"))%></div>
+            <% }%>
 
-        <form method="POST" action="commandes">
-            <input type="hidden" name="action" value="enregistrer">
-            <input type="hidden" name="idCommande" value="<%= nouveau ? "" : String.valueOf(commande.getIdCommande())%>">
+            <div class="panneau">
+                <form method="POST" action="commandes" class="formulaire">
+                    <input type="hidden" name="action" value="enregistrer">
+                    <input type="hidden" name="idCommande" value="<%= nouveau ? "" : String.valueOf(commande.getIdCommande())%>">
 
-            Client :
-            <select name="idClient" required>
-                <option value="">-- choisir --</option>
-                <% for (Client c : clients) {%>
-                <option value="<%= c.getIdClient()%>" <%= c.getIdClient() == commande.getIdClient() ? "selected" : ""%>>
-                    <%= Securite.echapper(c.getRaisonSociale())%></option>
-                    <% }%>
-            </select><br>
+                    <label class="champ"><span>Client</span>
+                        <select name="idClient" required>
+                            <option value="">-- choisir --</option>
+                            <% for (Client c : clients) {%>
+                            <option value="<%= c.getIdClient()%>" <%= c.getIdClient() == commande.getIdClient() ? "selected" : ""%>>
+                                <%= Securite.echapper(c.getRaisonSociale())%></option>
+                                <% }%>
+                        </select></label>
 
-            Date :
-            <input type="date" name="dateCommande" required value="<%= commande.getDateCommande()%>"><br>
+                    <label class="champ"><span>Date</span>
+                        <input type="date" name="dateCommande" required value="<%= commande.getDateCommande()%>"></label>
 
-            <input type="submit" value="<%= nouveau ? "Créer et ajouter des lignes" : "Enregistrer"%>">
-        </form>
-
-        <a href="commandes">Retour</a>
+                    <div class="boutons">
+                        <input type="submit" value="<%= nouveau ? "Créer et ajouter des lignes" : "Enregistrer"%>">
+                        <a class="btn secondaire" href="commandes">Retour</a>
+                    </div>
+                </form>
+            </div>
+        </main>
     </body>
 </html>
