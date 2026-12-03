@@ -19,7 +19,7 @@
             </div>
 
             <dl class="faits">
-                <div><dt>Date</dt><dd><%= bon.getDateBl()%></dd></div>
+                <div><dt>Date</dt><dd><jsp:getProperty name="bon" property="dateBl" /></dd></div>
                 <div><dt>Client</dt><dd><%= Securite.echapper(bon.getNomClient())%></dd></div>
                 <div><dt>Commande</dt><dd>
                         <% if (u.aAcces("COMMERCIAL", "MAGASINIER")) {%>
@@ -43,7 +43,7 @@
                 </table>
             </div>
             <dl class="totaux">
-                <dt class="total">Total quantité livrée</dt><dd class="total"><%= bon.getTotalQuantite()%></dd>
+                <dt class="total">Total quantité livrée</dt><dd class="total"><jsp:getProperty name="bon" property="totalQuantite" /></dd>
             </dl>
         </main>
     </body>

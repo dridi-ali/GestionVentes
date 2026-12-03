@@ -1,5 +1,9 @@
 <%@ page contentType="text/html;charset=UTF-8" import="beans.Utilisateur, util.Securite" %>
-<jsp:useBean id="compte" class="beans.Utilisateur" scope="request" />
+<jsp:useBean id="compte" class="beans.Utilisateur" scope="request">
+    <%-- Body runs only when the servlet sent no "compte" (new account): preselect the safest role --%>
+    <jsp:setProperty name="compte" property="role" value="COMMERCIAL" />
+    <jsp:setProperty name="compte" property="actif" value="true" />
+</jsp:useBean>
 <%
     Utilisateur moi = (Utilisateur) session.getAttribute("utilisateur");
     boolean nouveau = compte.getIdUtilisateur() == 0;

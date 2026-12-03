@@ -2,8 +2,10 @@ package servlets;
 
 import beans.Client;
 import beans.Commande;
+import beans.Facture;
 import beans.LigneCommande;
 import beans.Produit;
+import beans.Reglement;
 import beans.Utilisateur;
 import dao.ClientDAO;
 import dao.CommandeDAO;
@@ -328,10 +330,25 @@ public class CommandeServlet extends HttpServlet {
         if (erreur != null) {
             req.setAttribute("erreur", erreur);
         }
+        List<Facture> factures = factureDao.listerParCommande(id);
+        List<Reglement> reglements = reglementDao.listerParCommande(id);
         req.setAttribute("bons", bonDao.listerParCommande(id));
-        req.setAttribute("factures", factureDao.listerParCommande(id));
-        req.setAttribute("reglements", reglementDao.listerParCommande(id));
+        req.setAttribute("factures", factures);
+        req.setAttribute("reglements", reglements);
         req.setAttribute("resteAFacturer", dao.resteAFacturerTtc(id));
+
+        // Follow-up: TTC of the non-cancelled invoices of this order minus the payments received
+        BigDecimal ttcFacture = BigDecimal.ZERO;
+        for (Facture f : factures) {
+            if (!"ANNULEE".equals(f.getStatut())) {
+                ttcFacture = ttcFacture.add(f.getMontantTtc());
+            }
+        }
+        BigDecimal regle = BigDecimal.ZERO;
+        for (Reglement r : reglements) {
+            regle = regle.add(r.getMontant());
+        }
+        req.setAttribute("resteAPayer", ttcFacture.subtract(regle));
         req.getRequestDispatcher("/WEB-INF/jsp/commandeDetail.jsp").forward(req, res);
     }
 

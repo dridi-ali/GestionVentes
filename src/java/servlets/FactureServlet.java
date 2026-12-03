@@ -128,10 +128,13 @@ public class FactureServlet extends HttpServlet {
         req.setAttribute("client", client);
         if (client != null) {
             Map<Integer, List<LigneFacture>> groupes = new LinkedHashMap<>();
+            Map<Integer, java.math.BigDecimal> totaux = new HashMap<>();   // TTC still to invoice per BL
             for (LigneFacture l : dao.lignesAFacturer(client.getIdClient())) {
                 groupes.computeIfAbsent(l.getIdBl(), k -> new ArrayList<>()).add(l);
+                totaux.merge(l.getIdBl(), l.getMontantTtc(), java.math.BigDecimal::add);
             }
             req.setAttribute("groupes", groupes);
+            req.setAttribute("totaux", totaux);
         }
         if (selection != null) {
             req.setAttribute("selection", selection);

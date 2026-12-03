@@ -10,6 +10,7 @@ import java.sql.SQLException;
 import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;
@@ -31,7 +32,13 @@ public class ReglementServlet extends HttpServlet {
             return;
         }
         try {
-            req.setAttribute("reglements", dao.lister());
+            List<Reglement> reglements = dao.lister();
+            BigDecimal total = BigDecimal.ZERO;
+            for (Reglement r : reglements) {
+                total = total.add(r.getMontant());
+            }
+            req.setAttribute("reglements", reglements);
+            req.setAttribute("totalReglements", total);
             req.getRequestDispatcher("/WEB-INF/jsp/reglements.jsp").forward(req, res);
         } catch (SQLException e) {
             throw new ServletException(e);

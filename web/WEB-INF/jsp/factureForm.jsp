@@ -4,6 +4,7 @@
     List<Client> clients = (List<Client>) request.getAttribute("clients");
     Client client = (Client) request.getAttribute("client");
     Map<Integer, List<LigneFacture>> groupes = (Map<Integer, List<LigneFacture>>) request.getAttribute("groupes");
+    Map<Integer, BigDecimal> totaux = (Map<Integer, BigDecimal>) request.getAttribute("totaux");
     Set<Integer> selection = (Set<Integer>) request.getAttribute("selection");
     String dateVal = request.getAttribute("dateSaisie") != null
             ? (String) request.getAttribute("dateSaisie") : java.time.LocalDate.now().toString();
@@ -59,10 +60,7 @@
 
                 <% for (Map.Entry<Integer, List<LigneFacture>> e : groupes.entrySet()) {
                         List<LigneFacture> ls = e.getValue();
-                        BigDecimal totalTtc = BigDecimal.ZERO;
-                        for (LigneFacture l : ls) {
-                            totalTtc = totalTtc.add(l.getMontantTtc());
-                        }
+                        BigDecimal totalTtc = totaux.get(e.getKey());
                         boolean coche = selection != null && selection.contains(e.getKey());
                 %>
                 <p>

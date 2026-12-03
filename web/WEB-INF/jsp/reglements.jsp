@@ -2,9 +2,7 @@
          import="java.util.*, java.math.BigDecimal, beans.Reglement, util.Securite" %>
 <%
     List<Reglement> reglements = (List<Reglement>) request.getAttribute("reglements");
-    BigDecimal total = BigDecimal.ZERO;
-    for (Reglement r : reglements)
-        total = total.add(r.getMontant());
+    BigDecimal total = (BigDecimal) request.getAttribute("totalReglements");
 %>
 <!DOCTYPE html>
 <html lang="fr">

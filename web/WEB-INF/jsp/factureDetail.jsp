@@ -49,7 +49,7 @@
 
             <dl class="faits">
                 <div><dt>Client</dt><dd><%= Securite.echapper(facture.getNomClient())%></dd></div>
-                <div><dt>Date</dt><dd><%= facture.getDateFacture()%></dd></div>
+                <div><dt>Date</dt><dd><jsp:getProperty name="facture" property="dateFacture" /></dd></div>
                 <div><dt>Statut</dt><dd><span class="statut <%= st.toLowerCase()%>"><%= facture.getStatutLibelle()%></span></dd></div>
             </dl>
 
@@ -73,10 +73,10 @@
             </div>
 
             <dl class="totaux">
-                <dt>Total HT</dt><dd><%= facture.getMontantHt().toPlainString()%></dd>
-                <dt>TVA</dt><dd><%= facture.getMontantTva().toPlainString()%></dd>
-                <dt class="total">Total TTC</dt><dd class="total"><%= facture.getMontantTtc().toPlainString()%></dd>
-                <dt>Déjà réglé</dt><dd><%= facture.getMontantRegle().toPlainString()%></dd>
+                <dt>Total HT</dt><dd><jsp:getProperty name="facture" property="montantHt" /></dd>
+                <dt>TVA</dt><dd><jsp:getProperty name="facture" property="montantTva" /></dd>
+                <dt class="total">Total TTC</dt><dd class="total"><jsp:getProperty name="facture" property="montantTtc" /></dd>
+                <dt>Déjà réglé</dt><dd><jsp:getProperty name="facture" property="montantRegle" /></dd>
                 <dt>Reste à payer</dt><dd><b><%= "ANNULEE".equals(st) ? "-" : facture.getResteAPayer().toPlainString()%></b></dd>
             </dl>
 

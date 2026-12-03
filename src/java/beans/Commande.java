@@ -112,6 +112,15 @@ public class Commande implements Serializable {
         return statut.replace('_', ' ');
     }
 
+    // Total quantity still to deliver over all the lines (computed property, no setter)
+    public int getResteALivrer() {
+        int reste = 0;
+        for (LigneCommande l : lignes) {
+            reste += l.getResteALivrer();
+        }
+        return reste;
+    }
+
     // Sums the lines (used by the detail page)
     public void recalculerTotaux() {
         BigDecimal ht = BigDecimal.ZERO, tva = BigDecimal.ZERO;

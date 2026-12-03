@@ -40,7 +40,7 @@
 
             <dl class="faits">
                 <div><dt>Client</dt><dd><%= Securite.echapper(commande.getNomClient())%></dd></div>
-                <div><dt>Date</dt><dd><%= commande.getDateCommande()%></dd></div>
+                <div><dt>Date</dt><dd><jsp:getProperty name="commande" property="dateCommande" /></dd></div>
                 <div><dt>Statut</dt><dd><span class="statut <%= commande.getStatut().toLowerCase()%>"><%= commande.getStatutLibelle()%></span></dd></div>
             </dl>
 
@@ -82,9 +82,9 @@
             </div>
 
             <dl class="totaux">
-                <dt>Total HT</dt><dd><%= commande.getTotalHt().toPlainString()%></dd>
-                <dt>TVA</dt><dd><%= commande.getTotalTva().toPlainString()%></dd>
-                <dt class="total">Total TTC</dt><dd class="total"><%= commande.getTotalTtc().toPlainString()%></dd>
+                <dt>Total HT</dt><dd><jsp:getProperty name="commande" property="totalHt" /></dd>
+                <dt>TVA</dt><dd><jsp:getProperty name="commande" property="totalTva" /></dd>
+                <dt class="total">Total TTC</dt><dd class="total"><jsp:getProperty name="commande" property="totalTtc" /></dd>
             </dl>
 
             <% if (editable) {%>
@@ -184,36 +184,18 @@
             <% } %>
             <%
                 if (!brouillon && !"ANNULEE".equals(commande.getStatut())) {
-                    int resteLivrer = 0;
-                    for (LigneCommande lc : commande.getLignes())
-                        resteLivrer += lc.getResteALivrer();
             %>
             <h3>Suivi de la commande</h3>
             <div class="tableau">
                 <table class="cles">
-                    <tr><th>Reste à livrer (quantités)</th><td class="num"><%= resteLivrer%></td></tr>
+                    <tr><th>Reste à livrer (quantités)</th><td class="num"><jsp:getProperty name="commande" property="resteALivrer" /></td></tr>
                             <%
                                 if (u.aAcces("COMMERCIAL", "COMPTABLE")) {
-                                    java.math.BigDecimal ttcFacture = java.math.BigDecimal.ZERO;
-                                    java.math.BigDecimal regle = java.math.BigDecimal.ZERO;
-                                    List<Facture> suiviF = (List<Facture>) request.getAttribute("factures");
-                                    List<Reglement> suiviR = (List<Reglement>) request.getAttribute("reglements");
-                                    if (suiviF != null) {
-                                        for (Facture sf : suiviF) {
-                                            if (!"ANNULEE".equals(sf.getStatut())) {
-                                                ttcFacture = ttcFacture.add(sf.getMontantTtc());
-                                            }
-                                        }
-                                    }
-                                    if (suiviR != null) {
-                                        for (Reglement sr : suiviR) {
-                                            regle = regle.add(sr.getMontant());
-                                        }
-                                    }
                                     java.math.BigDecimal raf = (java.math.BigDecimal) request.getAttribute("resteAFacturer");
+                                    java.math.BigDecimal rap = (java.math.BigDecimal) request.getAttribute("resteAPayer");
                             %>
                     <tr><th>Reste à facturer (livré, non facturé, TTC)</th><td class="num"><%= raf.toPlainString()%></td></tr>
-                    <tr><th>Reste à payer (factures de la commande)</th><td class="num"><%= ttcFacture.subtract(regle).toPlainString()%></td></tr>
+                    <tr><th>Reste à payer (factures de la commande)</th><td class="num"><%= rap.toPlainString()%></td></tr>
                             <%  } %>
                 </table>
             </div>
