@@ -135,7 +135,3 @@ Le script crée un compte administrateur pour la première connexion. **Changez 
 ## Contexte
 
 Projet universitaire du cours **Développement JEE**, ISG Tunis, 2026-2027, encadré par Dr. Firas Zekri.
-
-## Auteurs
-
-- _Ajouter ici les noms des membres de l'équipe_
